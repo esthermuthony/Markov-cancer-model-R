@@ -1,0 +1,301 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Markov-Model-Cancer.R},
+  pdfauthor={user},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Markov-Model-Cancer.R}
+\author{user}
+\date{2026-02-15}
+
+\begin{document}
+\maketitle
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{rm}\NormalTok{(}\AttributeTok{list =} \FunctionTok{ls}\NormalTok{())}
+\FunctionTok{library}\NormalTok{(heemod)}
+\NormalTok{remission }\OtherTok{\textless{}{-}} \FunctionTok{define\_state}\NormalTok{(}
+  \AttributeTok{cost =} \DecValTok{200}\NormalTok{,}
+  \AttributeTok{utility =} \FloatTok{0.85}
+\NormalTok{)}
+
+\NormalTok{recurrence }\OtherTok{\textless{}{-}} \FunctionTok{define\_state}\NormalTok{(}
+  \AttributeTok{cost =} \DecValTok{400}\NormalTok{,}
+  \AttributeTok{utility =} \FloatTok{0.80}
+\NormalTok{)}
+\NormalTok{tmat\_screen }\OtherTok{\textless{}{-}} \FunctionTok{define\_transition}\NormalTok{(}
+  \FloatTok{0.92}\NormalTok{, }\FloatTok{0.03}\NormalTok{, }\DecValTok{0}\NormalTok{,    }\DecValTok{0}\NormalTok{,    }\FloatTok{0.05}\NormalTok{,}
+  \DecValTok{0}\NormalTok{,    }\FloatTok{0.90}\NormalTok{, }\FloatTok{0.04}\NormalTok{, }\DecValTok{0}\NormalTok{,    }\FloatTok{0.06}\NormalTok{,}
+  \DecValTok{0}\NormalTok{,    }\DecValTok{0}\NormalTok{,    }\FloatTok{0.81}\NormalTok{, }\FloatTok{0.15}\NormalTok{, }\FloatTok{0.04}\NormalTok{,}
+  \DecValTok{0}\NormalTok{,    }\DecValTok{0}\NormalTok{,    }\DecValTok{0}\NormalTok{,    }\FloatTok{0.65}\NormalTok{, }\FloatTok{0.35}\NormalTok{,}
+  \DecValTok{0}\NormalTok{,    }\DecValTok{0}\NormalTok{,    }\DecValTok{0}\NormalTok{,    }\DecValTok{0}\NormalTok{,    }\DecValTok{1}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## No named state -> generating names.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{cancer\_early }\OtherTok{\textless{}{-}} \FunctionTok{define\_state}\NormalTok{(}
+  \AttributeTok{cost =} \DecValTok{5000}\NormalTok{,}
+  \AttributeTok{utility =} \FloatTok{0.70}
+\NormalTok{)}
+
+\NormalTok{cancer\_advanced }\OtherTok{\textless{}{-}} \FunctionTok{define\_state}\NormalTok{(}
+  \AttributeTok{cost =} \DecValTok{10000}\NormalTok{,}
+  \AttributeTok{utility =} \FloatTok{0.60}
+\NormalTok{)}
+
+\NormalTok{death }\OtherTok{\textless{}{-}} \FunctionTok{define\_state}\NormalTok{(}
+  \AttributeTok{cost =} \DecValTok{0}\NormalTok{,}
+  \AttributeTok{utility =} \DecValTok{0}
+\NormalTok{)}
+\NormalTok{tmat\_usual }\OtherTok{\textless{}{-}} \FunctionTok{define\_transition}\NormalTok{(}
+  \FloatTok{0.90}\NormalTok{, }\FloatTok{0.05}\NormalTok{, }\DecValTok{0}\NormalTok{,    }\DecValTok{0}\NormalTok{,    }\FloatTok{0.05}\NormalTok{,}
+  \DecValTok{0}\NormalTok{,    }\FloatTok{0.88}\NormalTok{, }\FloatTok{0.06}\NormalTok{, }\DecValTok{0}\NormalTok{,    }\FloatTok{0.06}\NormalTok{,}
+  \DecValTok{0}\NormalTok{,    }\DecValTok{0}\NormalTok{,    }\FloatTok{0.80}\NormalTok{, }\FloatTok{0.15}\NormalTok{, }\FloatTok{0.05}\NormalTok{,}
+  \DecValTok{0}\NormalTok{,    }\DecValTok{0}\NormalTok{,    }\DecValTok{0}\NormalTok{,    }\FloatTok{0.60}\NormalTok{, }\FloatTok{0.40}\NormalTok{,}
+  \DecValTok{0}\NormalTok{,    }\DecValTok{0}\NormalTok{,    }\DecValTok{0}\NormalTok{,    }\DecValTok{0}\NormalTok{,    }\DecValTok{1}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## No named state -> generating names.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{strategy\_screen }\OtherTok{\textless{}{-}} \FunctionTok{define\_strategy}\NormalTok{(}
+  \AttributeTok{transition =}\NormalTok{ tmat\_screen,}
+\NormalTok{  remission,}
+\NormalTok{  recurrence,}
+\NormalTok{  cancer\_early,}
+\NormalTok{  cancer\_advanced,}
+\NormalTok{  death}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## No named state -> generating names.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{strategy\_usual }\OtherTok{\textless{}{-}} \FunctionTok{define\_strategy}\NormalTok{(}
+  \AttributeTok{transition =}\NormalTok{ tmat\_usual,}
+\NormalTok{  remission,}
+\NormalTok{  recurrence,}
+\NormalTok{  cancer\_early,}
+\NormalTok{  cancer\_advanced,}
+\NormalTok{  death}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## No named state -> generating names.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{model }\OtherTok{\textless{}{-}} \FunctionTok{run\_model}\NormalTok{(}
+  \AttributeTok{screening =}\NormalTok{ strategy\_screen,}
+  \AttributeTok{usual =}\NormalTok{ strategy\_usual,}
+  \AttributeTok{cycles =} \DecValTok{20}\NormalTok{,}
+  \AttributeTok{cost =}\NormalTok{ cost,}
+  \AttributeTok{effect =}\NormalTok{ utility}
+\NormalTok{)}
+\FunctionTok{summary}\NormalTok{(model)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 2 strategies run for 20 cycles.
+## 
+## Initial state counts:
+## 
+## A = 1000L
+## B = 0L
+## C = 0L
+## D = 0L
+## E = 0L
+## 
+## Counting method: 'life-table'.
+## 
+##  
+## 
+## Counting method: 'beginning'.
+## 
+##  
+## 
+## Counting method: 'end'.
+## 
+## Values:
+## 
+##              cost   utility
+## screening 5422603 10228.919
+## usual     7956814  9896.821
+## 
+## Efficiency frontier:
+## 
+## screening
+## 
+## Differences:
+## 
+##           Cost Diff. Effect Diff.     ICER  Ref.
+## screening  -2534.211    0.3320981 -7630.91 usual
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(model, }\AttributeTok{type =} \StringTok{"ce"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `geom_line()`: Each group consists of only one observation.
+## i Do you need to adjust the group aesthetic?
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Markov-Model-Cancer_files/figure-latex/unnamed-chunk-1-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(model, }\AttributeTok{type =} \StringTok{"counts"}\NormalTok{, }\AttributeTok{strategy =} \StringTok{"screening"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Markov-Model-Cancer_files/figure-latex/unnamed-chunk-1-2.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(model, }\AttributeTok{type =} \StringTok{"counts"}\NormalTok{, }\AttributeTok{strategy =} \StringTok{"usual"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Markov-Model-Cancer_files/figure-latex/unnamed-chunk-1-3.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{res }\OtherTok{\textless{}{-}} \FunctionTok{get\_values}\NormalTok{(model)}
+\FunctionTok{head}\NormalTok{(res)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   model_time .strategy_names value_names    value
+## 1          1       screening        cost 198000.0
+## 2          2       screening        cost 196560.0
+## 3          3       screening        cost 200125.2
+## 4          4       screening        cost 208088.5
+## 5          5       screening        cost 219338.6
+## 6          6       screening        cost 232646.6
+\end{verbatim}
+
+\end{document}
